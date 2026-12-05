@@ -1,3 +1,12 @@
+body {
+	background-color: var(--kg-bg);
+	opacity: 0.8;
+	background-image:  radial-gradient(var(--kg-bg-lighter) 1.6px, transparent 1.6px), radial-gradient(var(--kg-bg-lighter) 1.6px, var(--kg-bg) 1.6px);
+	background-size: 32px 32px;
+	background-position: 0 0,16px 16px;
+	background-attachment: fixed;
+}
+
 .mw-700 {
 	max-width: 800px;
 }
@@ -8,6 +17,14 @@
 
 .mb-auto {
 	margin-bottom: auto;
+}
+
+.space-between {
+	justify-content: space-between;
+}
+
+a.secondary {
+	color: var(--kg-secondary);
 }
 
 #final {
@@ -24,6 +41,20 @@
 	cursor: pointer;
 }
 
+.prevent-select {
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.hover-col {
+	transition-duration: 0.2s;
+}
+
+.hover-col:hover {
+	color: var(--kg-primary);
+}
+
 @media only screen and (max-device-width: 990px) {
 	footer .link-list {
 		display: block;
@@ -32,3 +63,4 @@
 		justify-content: unset;
 	}
 }
+
