@@ -1,10 +1,27 @@
 body {
 	background-color: var(--kg-bg);
-	opacity: 0.8;
-	background-image:  radial-gradient(var(--kg-bg-lighter) 1.6px, transparent 1.6px), radial-gradient(var(--kg-bg-lighter) 1.6px, var(--kg-bg) 1.6px);
-	background-size: 32px 32px;
-	background-position: 0 0,16px 16px;
-	background-attachment: fixed;
+	background-image: radial-gradient(var(--kg-bg-lighter) 1.6px, transparent 1.6px), radial-gradient(var(--kg-bg-lighter) 1.6px, var(--kg-bg) 1.6px);
+	background-size: 48px 48px;
+	background-position: 0 0,24px 24px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--kg-bg);
+    background-image:
+        radial-gradient(var(--kg-bg-lighter) 1.6px, transparent 1.6px),
+        radial-gradient(var(--kg-bg-lighter) 1.6px, var(--kg-bg) 1.6px);
+    background-size: 48px 48px;
+    background-position: 0 0, 24px 24px;
+    animation: dots-parallax linear both;
+    animation-timeline: scroll(root);
+}
+
+@keyframes dots-parallax {
+    to { background-position: 0 -480px, 24px -456px; }
 }
 
 .mw-700 {
@@ -15,6 +32,14 @@ body {
 	max-width: 600px;
 }
 
+.minw-200 {
+	min-width: 200px;
+}
+
+.minw-150 {
+	min-width: 150px;
+}
+
 .mb-auto {
 	margin-bottom: auto;
 }
@@ -23,8 +48,13 @@ body {
 	justify-content: space-between;
 }
 
-a.secondary {
+p.secondary {
 	color: var(--kg-secondary);
+}
+
+.kpi-border {
+	border: 1.5px solid var(--kg-secondary);
+	border-radius: 4px;
 }
 
 #final {
@@ -53,6 +83,7 @@ a.secondary {
 
 .hover-col:hover {
 	color: var(--kg-primary);
+	border-color: var(--kg-primary);
 }
 
 @media only screen and (max-device-width: 990px) {

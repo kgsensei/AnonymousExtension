@@ -26,7 +26,7 @@ function timeAgo(date) {
   }
 }
 
-document.querySelectorAll('a.timestamp[timestamp]').forEach(el => {
+document.querySelectorAll('p.timestamp[timestamp]').forEach(el => {
     const date = parseTimestamp(el.getAttribute('timestamp'));
     if (isNaN(date)) return;
     el.textContent = timeAgo(date);
